@@ -1,0 +1,11 @@
+{
+  "scope": "Isolated localhost HTTP, file-backed SQLite, Python request clients",
+  "people": 16,
+  "tasks": 19,
+  "activeTimers": 16,
+  "parallelPresenceReplies": 320,
+  "medianMs": 6.94,
+  "p95Ms": 19.6,
+  "fullSnapshotBytes": 19012,
+  "medianPresenceBytes": 7046.0
+}

@@ -1,0 +1,173 @@
+@view-transition { navigation: auto; }
+:root {
+  color-scheme: dark;
+  --paper: #13151e;
+  --panel: #1d202c;
+  --panel-high: #282b38;
+  --ink: #f0e9dd;
+  --muted: #bec0cb;
+  --rule: #535764;
+  --rule-light: #393d4a;
+  --moss: #a2d4bd;
+  --rust: #ffba79;
+  --sage: #333e3e;
+  --gold: #f4c18c;
+  --menu-deck: #503c66;
+  --menu-deck-deep: #382846;
+  --menu-caption: #f0e2f5;
+  --menu-card: #fffaf3;
+  --menu-paper: #f6ede6;
+  --menu-well: #eaddd8;
+  --menu-selected: #e6d9ed;
+  --menu-ink: #34273b;
+  --menu-muted: #64536a;
+  --menu-line: #cbb8bc;
+  --menu-violet: #644576;
+  --menu-amber: #885127;
+  --menu-gold: #ffd093;
+  --menu-green: #176f61;
+  --menu-green-soft: #dcece3;
+  --menu-danger: #963c52;
+  --menu-danger-soft: #f5dfe6;
+  --panel-radius: 20px;
+  --well-radius: 14px;
+  --button-radius: 10px;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+  --display: 'Bahnschrift', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --serif: var(--display);
+  --sans: 'Segoe UI', system-ui, sans-serif;
+  --gutter: clamp(14px, 3vw, 46px);
+  font: 16px/1.5 var(--sans);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+button, input, select, textarea { font: inherit; }
+button, a, select { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+button:disabled, select:disabled { cursor: wait; opacity: .7; }
+:where(button, a, input, select, [tabindex]):focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+:where(.menu-paper) {
+  color-scheme: light;
+  --ink: var(--menu-ink);
+  --muted: var(--menu-muted);
+  --panel: var(--menu-paper);
+  --panel-high: var(--menu-card);
+  --paper: var(--menu-card);
+  --rule: var(--menu-line);
+  --rule-light: var(--menu-line);
+  --gold: var(--menu-violet);
+  --moss: var(--menu-green);
+  --rust: var(--menu-danger);
+  --sage: var(--menu-green-soft);
+  color: var(--ink);
+}
+/* Controls share a recessed edge so active, raised and plain actions look distinct. */
+:where(.button, .board-button, .close, .zoom-toggle, .view-switch, .lens, .dock-entry, .door-label) {
+  --button-face: var(--menu-card);
+  --button-edge: var(--menu-line);
+  --button-lip: #e2d2ce;
+  --button-ink: var(--menu-ink);
+  border: 1px solid var(--button-edge);
+  border-radius: var(--button-radius);
+  background: var(--button-face);
+  color: var(--button-ink);
+  box-shadow: inset 0 -3px 0 var(--button-lip);
+}
+:where(.button, .board-button, .close, .zoom-toggle, .view-switch, .lens, .dock-entry):not(:disabled):active {
+  box-shadow: inset 0 -1px 0 var(--button-lip);
+}
+:where(.menu-paper) :where(input, select, textarea) {
+  border: 1px solid var(--menu-line);
+  border-radius: var(--button-radius);
+  background: var(--menu-card);
+  color: var(--menu-ink);
+  box-shadow: inset 0 2px 0 #e7d8d5;
+}
+:where(.menu-paper) :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--menu-green);
+}
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  :where(.menu-paper) select:not([multiple], [size]),
+  :where(.menu-paper) select:not([multiple], [size])::picker(select) {
+    appearance: base-select;
+  }
+  :where(.menu-paper) select::picker(select) {
+    margin-block: 4px;
+    padding: 5px;
+    max-block-size: min(52dvh, 310px);
+    overflow: auto;
+    border: 1px solid var(--menu-line);
+    border-radius: var(--well-radius);
+    background: var(--menu-card);
+    color: var(--menu-ink);
+    box-shadow: 0 4px 0 #c6b0bd, 0 16px 27px #2c1e3d33;
+  }
+  :where(.menu-paper) select::picker-icon { color: var(--menu-violet); }
+  :where(.menu-paper) select:open::picker-icon { rotate: 180deg; }
+  :where(.menu-paper) select option {
+    min-block-size: 34px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    color: var(--menu-ink);
+    font: 650 .88rem/1.35 var(--display);
+    overflow-wrap: anywhere;
+  }
+  :where(.menu-paper) select option:is(:hover, :focus-visible) { background: var(--menu-well); }
+  :where(.menu-paper) select option:checked { background: var(--menu-selected); color: var(--menu-deck-deep); }
+  :where(.menu-paper) select option::checkmark { color: var(--menu-green); }
+}
+.shell { max-width: 1540px; margin-inline: auto; padding-inline: var(--gutter); }
+.masthead, .topbar, footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.masthead, .topbar { min-height: 57px; border-bottom: 1px solid var(--rule-light); }
+.brand {
+  display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0;
+  font: 800 1.25rem/1 var(--mono); letter-spacing: -.075em; color: var(--ink); text-decoration: none;
+}
+.brand span:last-child { color: var(--gold); }
+.brand-mark {
+  display: block; margin-right: 2px;
+  image-rendering: pixelated;
+}
+.site-links, .reference-links { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(11px, 1.8vw, 28px); }
+.site-links:has(.site-nav-button) { justify-content: flex-end; gap: 6px; }
+.site-links .site-nav-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 36px;
+  padding: 5px 12px 8px; font: 760 .86rem/1.1 var(--display); white-space: nowrap; text-decoration: none;
+}
+.site-nav-button, .office-tabs .view-switch {
+  --button-face: #674f7b; --button-edge: #795f8b; --button-lip: #4a375c; --button-ink: var(--menu-caption);
+}
+.site-nav-button:hover, .office-tabs .view-switch:hover { --button-face: #775c89; }
+.site-nav-button[aria-current=page], details[open] > .site-nav-button, .office-tabs .view-switch[aria-pressed=true] {
+  --button-face: var(--menu-card); --button-edge: var(--menu-line); --button-lip: #e2d2ce; --button-ink: var(--menu-ink);
+}
+.site-link, .text-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 35px;
+  color: var(--muted); font: 600 .78rem var(--mono); padding: 2px 0;
+  background: transparent; border: 0; text-decoration: none; white-space: nowrap;
+}
+.site-link:hover, .text-button:hover, .site-link[aria-current=page] { color: var(--gold); }
+.site-link[aria-current=page] { text-decoration: underline; text-underline-offset: 6px; }
+footer { min-height: 55px; border-top: 1px solid var(--rule-light); color: var(--muted); font: .76rem/1.35 var(--mono); }
+.view-switch { padding: 7px 10px 9px; min-height: 40px; font: 750 .86rem var(--display); }
+.view-switch:is(:hover, [aria-pressed=true]) {
+  --button-face: var(--menu-selected);
+  --button-edge: #ab92b6;
+  --button-lip: #cdbcdb;
+}
+::view-transition-group(office-stage) { animation-duration: .42s; }
+::view-transition-old(office-stage), ::view-transition-new(office-stage) { animation-duration: .42s; }
+@media (max-width: 500px) { .masthead, .topbar { min-height: 46px; } footer { font-size: .68rem; } }
+@media (max-width: 460px) {
+  .site-links:has(.site-nav-button) { gap: 4px; }
+  .site-links .site-nav-button { min-height: 32px; padding: 4px 7px 6px; font-size: .76rem; }
+}
+@media (max-width: 350px) {
+  :is(.masthead, .topbar):has(.site-links > :nth-child(4)) { display: grid; gap: 4px; padding-block: 4px 8px; }
+  :is(.masthead, .topbar) .site-links:has(> :nth-child(4)) { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: .001s; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .001s; }
+}

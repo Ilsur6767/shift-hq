@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SHIFT HQ — пиксельный офис для людей и агентов.">
+  <meta name="theme-color" content="#13151e">
+  <title>SHIFT HQ — пиксельный офис</title>
+  <link rel="icon" href="/pixels/shift-mark.png?v=2" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="./theme.css?v=3">
+  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./dashboard.css">
+  <link rel="stylesheet" href="./board.css">
+  <link rel="stylesheet" href="./api-desk.css">
+  <script type="module" src="./app.js?v=10"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SHIFT HQ, на главную"><img class="brand-mark" src="/pixels/shift-mark.png?v=2" width="32" height="32" alt="">SHIFT<span>HQ</span></a>
+      <nav class="site-links" aria-label="Разделы">
+        <a class="button site-nav-button" href="/" aria-label="Выйти на главную">Улица</a>
+        <a class="button site-nav-button" href="/office" id="office-link" aria-current="page">Офис</a>
+        <a class="button site-nav-button" href="/docs">Гид</a>
+        <a class="button site-nav-button" href="/docs#workflow">AI Workflow</a>
+        <a class="button site-nav-button" href="/docs#stack">Стек</a>
+      </nav>
+    </header>
+
+    <main class="office-main">
+      <div class="office-toolbar">
+        <!-- Lucide navigation icons — ISC License
+        Copyright (c) 2026 Lucide Icons and Contributors
+
+        Permission to use, copy, modify, and/or distribute this software for any
+        purpose with or without fee is hereby granted, provided that the above
+        copyright notice and this permission notice appear in all copies.
+        THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+        WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+        MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+        ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+        WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+        ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+        OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+        -->
+        <nav class="office-tabs" aria-label="Рабочие виды">
+          <button class="view-switch" type="button" data-office-view="floor" aria-controls="office-floor" aria-pressed="true">
+            <svg class="tab-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect width="7" height="7" x="3" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="3" rx="1"/>
+              <rect width="7" height="7" x="14" y="14" rx="1"/>
+              <rect width="7" height="7" x="3" y="14" rx="1"/>
+            </svg>План этажа
+          </button>
+          <button class="view-switch" type="button" data-office-view="board" aria-controls="office-board" aria-pressed="false">
+            <svg class="tab-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+              <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+              <path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>
+            </svg>Доска задач
+          </button>
+          <button class="view-switch" type="button" data-office-view="dashboard" aria-controls="office-dashboard" aria-pressed="false">
+            <svg class="tab-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <path d="M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <circle cx="9" cy="7" r="4"/>
+            </svg>Сводка команды
+          </button>
+          <button class="view-switch" type="button" data-office-view="agents" aria-controls="office-agents" aria-pressed="false">
+            <svg class="tab-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 22v-5M15 8V2M9 8V2"/>
+              <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/>
+            </svg>API-агенты
+          </button>
+        </nav>
+        <div class="office-session">
+          <span id="office-mode">Тренировочная смена</span>
+          <button class="button timer-alert" type="button" id="timer-alert" hidden></button>
+          <button class="text-button guide-toggle" type="button" id="guide-toggle" aria-controls="office-guide" aria-expanded="false">Подсказки</button>
+          <button class="button invite" type="button" id="invite">Создать комнату</button>
+        </div>
+      </div>
+
+      <aside class="office-guide" id="office-guide" aria-labelledby="guide-title" hidden>
+        <div class="guide-copy" aria-live="polite">
+          <span class="guide-step" id="guide-step"></span>
+          <h2 id="guide-title" tabindex="-1"></h2>
+          <p id="guide-tip"></p>
+        </div>
+        <div class="guide-actions">
+          <button class="button guide-next" type="button" id="guide-next"></button>
+          <button class="text-button" type="button" id="guide-skip">Пропустить</button>
+        </div>
+      </aside>
+
+      <div class="workspace" id="office-floor">
+        <section class="frame office menu-paper" aria-label="Карта офиса">
+          <div class="bar map-header"><h1><span class="square" aria-hidden="true"></span> Этаж 01</h1><span id="presence"></span>
+            <button class="zoom-toggle" id="zoom-map" type="button" aria-pressed="false" aria-controls="map-window">Приблизить</button>
+          </div>
+          <div class="map-window" id="map-window">
+            <div class="map" id="map">
+              <canvas id="scene" width="640" height="384" aria-label="Карта пиксельного офиса с доской, командой и пультом агента"></canvas>
+              <button type="button" class="pin pin-tasks" data-zone="tasks">Доска задач</button>
+              <button type="button" class="pin pin-team" data-zone="team">Команда</button>
+              <button type="button" class="pin pin-agent" data-zone="agent">Пульт агента</button>
+            </div>
+          </div>
+          <div class="bar map-footer">
+            <button type="button" class="button desk-task" id="desk-task" hidden>Открыть задачу</button>
+            <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> или стрелки</span>
+            <span class="interact-help"><kbd>E</kbd> взаимодействие</span>
+          </div>
+          <div class="status-line" id="status" role="status"></div>
+        </section>
+
+        <aside class="frame console menu-paper" id="office-console" aria-label="Журнал смены" hidden>
+          <div class="bar"><span><span class="square console-square" aria-hidden="true"></span> Журнал смены</span><span id="progress"></span>
+            <button class="close" type="button" id="close-console" aria-label="Закрыть журнал">×</button>
+          </div>
+          <div class="console-body">
+            <div class="station-label" id="station-label"></div>
+            <h2 id="station-title" tabindex="-1"></h2>
+            <p class="station-hint" id="station-hint"></p>
+            <button type="button" class="button station-jump" id="station-jump" aria-controls="office-dashboard"></button>
+            <div id="station-content"></div>
+          </div>
+        </aside>
+      </div>
+      <section id="office-board" class="menu-paper" hidden aria-label="Доска задач"></section>
+      <section id="office-dashboard" class="menu-paper" hidden aria-label="Сводка команды">
+        <header class="team-heading">
+          <h1>Сводка команды</h1>
+          <button type="button" class="button invite" id="team-invite">Пригласить сотрудника</button>
+        </header>
+        <nav class="team-tabs" aria-label="Разделы команды">
+          <button type="button" class="button" data-team-tab="people" aria-controls="dashboard-people" aria-pressed="true">Сотрудники</button>
+          <button type="button" class="button" data-team-tab="org" aria-controls="dashboard-org" aria-pressed="false">Должности</button>
+          <button type="button" class="button" data-team-tab="report" aria-controls="dashboard-report" aria-pressed="false" hidden>Telegram-отчёт</button>
+        </nav>
+        <p id="team-feedback" class="api-feedback" role="status"></p>
+        <div id="dashboard-people">
+          <section class="team-tools" aria-labelledby="team-tools-title">
+          <div class="team-profile">
+            <div id="team-avatar" class="team-profile-icon"></div>
+            <div><h2 id="team-tools-title">Мой персонаж</h2><strong id="team-name"></strong>
+              <span id="team-role"></span></div>
+          </div>
+          <form id="dashboard-name" class="api-form">
+            <label class="api-field"><span>Имя в офисе</span><input name="name" maxlength="24" autocomplete="off" required></label>
+            <button type="submit" class="button">Сохранить имя</button>
+          </form>
+          <details class="team-appearance"><summary>Изменить облик</summary><div id="dashboard-cast"></div></details>
+          </section>
+          <div id="dashboard-ledger"></div>
+        </div>
+        <section id="dashboard-org" class="team-org" aria-label="Должности" hidden></section>
+        <section id="dashboard-report" class="team-org telegram-report" aria-labelledby="telegram-report-title" hidden>
+          <h2 id="telegram-report-title">Отчёт и уведомления в Telegram</h2>
+          <p>Ежедневная сводка приходит по времени Астрахани. Бот сразу пишет, когда истекает лимит таймера или задачу отмечают готовой.</p>
+          <form class="api-form">
+            <label class="api-field"><span>Токен бота</span><input name="token" type="password" maxlength="160" autocomplete="off" spellcheck="false"></label>
+            <label class="api-field"><span>Chat ID</span><input name="chatId" maxlength="17" pattern="-?[1-9][0-9]{0,15}" required></label>
+            <label class="api-field"><span>Время отправки</span><input name="time" type="time" value="18:00" required></label>
+            <button type="submit" class="button invite">Сохранить настройки</button>
+          </form>
+          <p class="muted telegram-hint">Для личного чата нажми «Старт» у бота. Для группы добавь бота в группу и укажи её числовой Chat ID.</p>
+          <p data-report-delivery></p>
+          <p data-report-alert class="muted" hidden></p>
+          <div class="agent-actions">
+            <button class="button" type="button" data-report-preview>Посмотреть отчёт</button>
+            <button class="button" type="button" data-report-test>Пробная отправка</button>
+            <button class="button" type="button" data-report-disable>Отключить отправку</button>
+          </div>
+          <p class="api-feedback" role="status"></p>
+          <pre tabindex="-1" aria-label="Предпросмотр отчёта" hidden></pre>
+        </section>
+      </section>
+      <section id="office-agents" class="menu-paper" hidden aria-label="API-агенты"></section>
+    </main>
+  </div>
+
+  <dialog id="dialog" class="menu-paper" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+      <h2 id="dialog-title"></h2>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+</body>
+</html>

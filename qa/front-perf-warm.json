@@ -1,0 +1,99 @@
+{
+  "scope": "Cold isolated localhost Chromium; mobile simulated at 4× CPU and 220 kB/s downstream",
+  "desktop": {
+    "samples": [
+      {
+        "lcpMs": 163,
+        "fcpMs": 163,
+        "layoutShift": 0,
+        "facadeBytes": 145445,
+        "facadeEndMs": 27,
+        "bytesBeforeEntry": 322307,
+        "domContentLoadedMs": 183,
+        "entryMotionStartedMs": 100,
+        "entryToOfficeMs": 3544
+      },
+      {
+        "lcpMs": 135,
+        "fcpMs": 135,
+        "layoutShift": 0,
+        "facadeBytes": 145445,
+        "facadeEndMs": 15,
+        "bytesBeforeEntry": 322307,
+        "domContentLoadedMs": 158,
+        "entryMotionStartedMs": 75,
+        "entryToOfficeMs": 3544
+      },
+      {
+        "lcpMs": 120,
+        "fcpMs": 120,
+        "layoutShift": 0,
+        "facadeBytes": 145445,
+        "facadeEndMs": 22,
+        "bytesBeforeEntry": 322307,
+        "domContentLoadedMs": 141,
+        "entryMotionStartedMs": 121,
+        "entryToOfficeMs": 3560
+      }
+    ],
+    "median": {
+      "entryMotionStartedMs": 100,
+      "lcpMs": 135,
+      "fcpMs": 135,
+      "facadeBytes": 145445,
+      "bytesBeforeEntry": 322307,
+      "entryToOfficeMs": 3544,
+      "facadeEndMs": 22,
+      "layoutShift": 0,
+      "domContentLoadedMs": 158
+    }
+  },
+  "mobile_sim": {
+    "samples": [
+      {
+        "lcpMs": 1558,
+        "fcpMs": 796,
+        "layoutShift": 0,
+        "facadeBytes": 145445,
+        "facadeEndMs": 1478,
+        "bytesBeforeEntry": 322307,
+        "domContentLoadedMs": 1510,
+        "entryMotionStartedMs": 247,
+        "entryToOfficeMs": 4237
+      },
+      {
+        "lcpMs": 1575,
+        "fcpMs": 743,
+        "layoutShift": 0,
+        "facadeBytes": 145445,
+        "facadeEndMs": 1461,
+        "bytesBeforeEntry": 322307,
+        "domContentLoadedMs": 1519,
+        "entryMotionStartedMs": 332,
+        "entryToOfficeMs": 4373
+      },
+      {
+        "lcpMs": 1592,
+        "fcpMs": 832,
+        "layoutShift": 0,
+        "facadeBytes": 145445,
+        "facadeEndMs": 1436,
+        "bytesBeforeEntry": 322307,
+        "domContentLoadedMs": 1549,
+        "entryMotionStartedMs": 269,
+        "entryToOfficeMs": 4201
+      }
+    ],
+    "median": {
+      "entryMotionStartedMs": 269,
+      "lcpMs": 1575,
+      "fcpMs": 796,
+      "facadeBytes": 145445,
+      "bytesBeforeEntry": 322307,
+      "entryToOfficeMs": 4237,
+      "facadeEndMs": 1461,
+      "layoutShift": 0,
+      "domContentLoadedMs": 1519
+    }
+  }
+}

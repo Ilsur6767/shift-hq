@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SHIFT HQ — игровой офис с общей доской задач, таймерами и агентами.">
+  <meta name="theme-color" content="#13151e">
+  <title>SHIFT HQ — Поздняя смена</title>
+  <link rel="icon" href="/pixels/shift-mark.png?v=2" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="./theme.css?v=3">
+  <link rel="stylesheet" href="./landing.css?v=3">
+  <script type="module" src="./landing.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="SHIFT HQ, улица"><img class="brand-mark" src="/pixels/shift-mark.png?v=2" width="32" height="32" alt="">SHIFT<span>HQ</span></a>
+      <nav class="site-links" aria-label="Разделы">
+        <a class="button site-nav-button" href="/" aria-current="page">Улица</a>
+        <a class="button site-nav-button" href="#floor-preview">Разрез</a>
+        <a class="button site-nav-button" data-enter href="/office">Офис</a>
+        <a class="button site-nav-button" href="/docs">Гид</a>
+        <a class="button site-nav-button" href="/docs#workflow">AI Workflow</a>
+        <a class="button site-nav-button" href="/docs#stack">Стек</a>
+      </nav>
+    </header>
+    <main>
+      <section class="street" id="street" aria-labelledby="title">
+        <div class="street-header">
+          <h1 id="title">Поздняя смена<span>.</span></h1>
+          <p>Пиксельный офис для людей и агентов.</p>
+        </div>
+        <div class="street-picture" id="street-picture">
+          <div class="street-surface">
+            <img id="facade" src="/pixels/shift-facade-rooms.png" width="1280" height="768" fetchpriority="high"
+                 alt="Фасад SHIFT HQ в сумерках. Свет из вестибюля падает на тротуар у входа.">
+            <canvas width="1280" height="768" id="window-life" aria-hidden="true"></canvas>
+            <canvas width="1280" height="768" id="arrival-layer" aria-hidden="true" hidden></canvas>
+            <a class="door-link" id="entry-door" data-enter href="/office" aria-label="Войти в офис через дверь">
+              <span class="door-frame" aria-hidden="true"></span><span class="door-label">Войти в офис</span>
+            </a>
+          </div>
+        </div>
+        <div class="street-dock">
+          <span id="arrival-status" role="status">Вход на игровой этаж</span>
+          <button type="button" class="view-switch" id="arrival-sound" aria-pressed="false">Звук выключен</button>
+          <button type="button" class="view-switch" id="skip-arrival" hidden>Пропустить</button>
+          <a class="dock-entry" data-enter href="/office" aria-label="Открыть игровой этаж на всю вкладку">Сразу на этаж</a>
+        </div>
+      </section>
+
+      <section class="floor-preview" id="floor-preview" aria-labelledby="floor-title">
+        <header class="lower-heading">
+          <div><h2 id="floor-title">Что происходит на этаже</h2><p id="report-source">Пример из тренировочной смены</p></div>
+          <a class="dock-entry" data-enter href="/office?view=dashboard">Сводка команды</a>
+        </header>
+        <div class="monitor">
+          <figure class="cutaway">
+            <canvas width="640" height="384" id="preview" aria-label="Разрез офисного этажа"></canvas>
+            <figcaption class="monitor-controls">
+              <nav class="lenses" aria-label="Что показать на этаже">
+                <button type="button" class="lens" data-lens="team" aria-pressed="true">Люди</button>
+                <button type="button" class="lens" data-lens="tasks" aria-pressed="false">Задачи</button>
+                <button type="button" class="lens" data-lens="agent" aria-pressed="false">Агенты</button>
+              </nav>
+              <p id="lens-note" aria-live="polite">На этаже видно, кто вошёл и чем занят.</p>
+            </figcaption>
+          </figure>
+          <aside class="monitor-report" aria-label="Сведения о смене">
+            <dl class="shift-readings">
+              <div><dt>Люди на этаже</dt><dd id="report-people">4</dd></div>
+              <div><dt>Задач готово</dt><dd id="report-tasks">1 из 3</dd></div>
+              <div><dt>Запущено таймеров</dt><dd id="report-timers">1</dd></div>
+            </dl>
+            <section class="preview-detail" id="preview-detail" aria-label="Детали выбранного слоя"></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="inside-story" aria-labelledby="inside-title">
+        <div class="inside-copy">
+          <h2 id="inside-title">Зачем нужен SHIFT HQ</h2>
+          <p>Это общий пиксельный офис для удалённой команды. По одной ссылке видно, кто на смене, кто за что отвечает и что уже сделано.</p>
+          <p>Руководители распределяют поручения, сотрудники запускают таймеры и отмечают прогресс. Задачи можно передавать ИИ-агенту, а итоги смены получать в Telegram.</p>
+          <div class="inside-actions">
+            <a class="dock-entry" data-enter href="/office?view=board&amp;task=digest">Попробовать на доске</a>
+            <a class="dock-entry" data-enter href="/office?view=agents">Подключить агента</a>
+          </div>
+        </div>
+        <img src="/pixels/shift-workbench-full.webp" width="1536" height="1024" loading="lazy"
+             alt="Рабочий стол с монитором, задачами и таймером">
+      </section>
+    </main>
+  </div>
+</body>
+</html>

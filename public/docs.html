@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Гид по SHIFT HQ, процесс работы с AI и технический стек проекта.">
+  <meta name="theme-color" content="#13151e">
+  <title>Документация SHIFT HQ</title>
+  <link rel="icon" href="/pixels/shift-mark.png?v=2" type="image/png" sizes="32x32">
+  <link rel="stylesheet" href="/theme.css?v=3">
+  <link rel="stylesheet" href="/docs.css?v=4">
+  <script type="module" src="/docs.js?v=3"></script>
+</head>
+<body class="docs-site">
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="SHIFT HQ, на главную"><img class="brand-mark" src="/pixels/shift-mark.png?v=2" width="32" height="32" alt="">SHIFT<span>HQ</span></a>
+      <nav class="site-links docs-header-links" aria-label="Разделы сайта">
+        <a class="button site-nav-button" href="/">Улица</a>
+        <a class="button site-nav-button" href="/docs" aria-current="page">Гид</a>
+        <a class="button site-nav-button" href="/office" data-office-room>Офис</a>
+      </nav>
+    </header>
+
+    <main class="docs">
+      <nav class="docs-index menu-paper" aria-label="Оглавление">
+        <h2>Оглавление</h2>
+        <ul>
+          <li><a href="#general" aria-controls="general" aria-current="location">Общая информация</a></li>
+          <li><a href="#visual" aria-controls="visual">Визуальное отображение</a></li>
+          <li><a href="#sections" aria-controls="sections">Как пользоваться</a></li>
+          <li><a href="#workflow" aria-controls="workflow">AI Workflow</a></li>
+          <li><a href="#stack" aria-controls="stack">Стек</a></li>
+        </ul>
+      </nav>
+
+      <article class="docs-page menu-paper" aria-label="Документация SHIFT HQ">
+        <div class="docs-strip"><a href="#docs-top">Гид</a><span aria-hidden="true">›</span><span id="docs-current">Общая информация</span></div>
+        <header class="docs-intro" id="docs-top">
+          <h1 id="docs-title">Документация <span>SHIFT HQ</span></h1>
+          <p>SHIFT HQ — общий пиксельный офис для удалённой команды. На этаже видно, кто сейчас в комнате. На доске видно, кто за что отвечает и как идёт работа.</p>
+        </header>
+
+        <div class="docs-body">
+        <section id="general" aria-labelledby="general-title">
+          <h2 id="general-title">Общая информация</h2>
+          <p id="room-guide">С публичного адреса ты попадаешь в свой офис как начальник отдела. Нажми <strong>«Пригласить»</strong> вверху этажа или <strong>«Пригласить сотрудника»</strong> в сводке команды. Скопируй ссылку и отправь её коллеге, чтобы он вошёл в твою комнату как сотрудник. Если ты на тренировочном этаже, сначала нажми <strong>«Создать комнату»</strong>.</p>
+          <dl class="docs-roles" id="roles-guide">
+            <div><dt>Начальник отдела</dt><dd>Создаёт комнату, назначает должности, распределяет задачи по всей команде и настраивает API-агентов и Telegram.</dd></div>
+            <div><dt>Руководитель ветки</dt><dd>Поручает задачи сотрудникам ниже по своему дереву подчинения, в том числе через несколько уровней.</dd></div>
+            <div><dt>Сотрудник</dt><dd>Работает с назначенными ему задачами и может передавать их подключённому агенту. Право выдавать поручения появляется вместе с подчинёнными.</dd></div>
+          </dl>
+        </section>
+
+        <section id="visual" aria-labelledby="visual-title">
+          <h2 id="visual-title">Визуальное отображение</h2>
+          <p>На улице можно посмотреть фасад и переключить разрез офиса между слоями <strong>«Люди»</strong>, <strong>«Задачи»</strong> и <strong>«Агенты»</strong>. Освещённая дверь запускает сцену входа. Кнопка <strong>«Сразу на этаж»</strong> открывает карту.</p>
+          <figure class="docs-map" id="map-guide">
+            <img src="/pixels/guide-floor.png" width="964" height="578" loading="lazy"
+                 alt="Игровой этаж с кнопками «Доска задач», «Команда» и «Пульт агента». У столов расположены кнопки кресел, ПК и кофе.">
+            <figcaption>Нажми «Доска задач», «Команда» или «Пульт агента» прямо на карте, чтобы открыть нужный раздел.</figcaption>
+          </figure>
+          <p id="marks-guide">В общей комнате персонажи показывают присутствие коллег. Рабочая отметка появляется у сотрудника с запущенным таймером. На доске <strong class="docs-done">✓</strong> означает готовую задачу, <strong class="docs-expired">×</strong> — истёкший лимит. Оба знака видны, если задачу закрыли с опозданием.</p>
+        </section>
+
+        <section id="sections" aria-labelledby="sections-title">
+          <h2 id="sections-title">Как пользоваться разделами</h2>
+
+          <div class="docs-topic" id="floor-guide">
+            <h3>План этажа</h3>
+            <p>Щёлкни или коснись нужной точки, чтобы персонаж туда пошёл. На компьютере также работают <kbd>WASD</kbd> и стрелки, а <kbd>E</kbd> взаимодействует с ближайшим предметом. Нажми <strong>«Сесть»</strong> или <strong>«ПК»</strong>, чтобы занять свободное кресло. За компьютером можно открыть доску и вернуться на своё место.</p>
+          </div>
+
+          <div class="docs-topic" id="board-guide">
+            <h3>Доска задач</h3>
+            <ul class="docs-instructions">
+              <li><strong>Руководителю.</strong> Нажми <strong>«Новая задача»</strong>, добавь название и описание, выбери исполнителя. Начальник отдела назначает задачи по всей комнате, а руководитель ветки — внутри своей ветки. Фильтр <strong>«Моя ветка»</strong> показывает поручения подчинённых.</li>
+              <li><strong>Сотруднику.</strong> Открой <strong>«Мои задачи»</strong> и выбери поручение. Начни работу, при необходимости запусти таймер с лимитом или без него, затем нажми <strong>«Отметить готовой»</strong>. В карточке видны история изменений и переписка с агентом.</li>
+            </ul>
+          </div>
+
+          <div class="docs-topic" id="team-guide">
+            <h3>Сводка команды</h3>
+            <ul class="docs-instructions">
+              <li><strong>Всем.</strong> Во вкладке <strong>«Сотрудники»</strong> можно изменить своё имя и облик, посмотреть коллег, их должности и задачи.</li>
+              <li><strong>Начальнику отдела.</strong> Создай должности во вкладке <strong>«Должности»</strong>. Выбери руководителя в поле <strong>«Подчиняется»</strong> или протяни стрелку от руководителя к подчинённому. Когда приглашённый коллега войдёт, назначь ему должность во вкладке <strong>«Сотрудники»</strong>.</li>
+            </ul>
+            <p><strong>Telegram-отчёт.</strong> Начальник отдела сохраняет токен бота, числовой Chat ID и время по Астрахани, затем нажимает <strong>«Пробная отправка»</strong>. В этот чат приходят ежедневная сводка и уведомления о завершении задач и истечении таймеров. Для личного чата сначала нажми <strong>«Старт»</strong> у своего бота. <a href="https://core.telegram.org/bots/tutorial#obtain-your-bot-token">Как создать бота</a> · <a href="https://t.me/userinfobot">Получить личный Chat ID</a></p>
+          </div>
+
+          <div class="docs-topic" id="agents-guide">
+            <h3>API-агенты</h3>
+            <ul class="docs-instructions">
+              <li><strong>Начальнику отдела.</strong> Открой <strong>«Настройки»</strong>, выбери Claude или OpenAI, введи ключ провайдера и укажи имя агента и модель. Ключ сохраняется на сервере зашифрованным и действует после перезапуска комнаты. Здесь же его можно заменить или удалить.</li>
+              <li><strong>Всем.</strong> Открой доступную тебе задачу с описанием, нажми <strong>«Передать агенту»</strong> и выбери подключённую модель. Ответ появится в карточке. Там же можно задать уточняющий вопрос.</li>
+            </ul>
+            <h4>Что может агент</h4>
+            <p>Агент работает в своей комнате и получает только данные доски, к которым есть доступ у отправителя.</p>
+            <ul class="docs-instructions">
+              <li><strong>Ответить на поручение.</strong> Подготовить черновик текста, резюме или чек-лист по описанию задачи.</li>
+              <li><strong>Ответить по доске.</strong> Показать, какие задачи ждут, кто за них отвечает и что уже закрыто.</li>
+              <li><strong>Подготовить отчёт.</strong> Попроси отчёт по доступным задачам. Файл появится в карточке под кнопкой <strong>«Скачать отчёт (.md)»</strong>.</li>
+              <li><strong>Предложить изменения.</strong> Агент может предложить создать задачу или назначить исполнителя. SHIFT HQ применит предложение после нажатия <strong>«Подтвердить изменения»</strong> и проверки прав отправителя.</li>
+              <li><strong>Задать срок.</strong> Укажи любую будущую дату обычными словами, например «Поставь срок на 20 декабря» или «До пятницы к 18:00». Агент сам определит дату и время и покажет их перед подтверждением. Если указана только дата, срок ставится на конец этого дня. По умолчанию используется время Астрахани. После подтверждения в карточке появится обратный отсчёт.</li>
+              <li><strong>Задать бюджет рабочего времени.</strong> Если нужен таймер, который сотрудник запускает сам, уточни «Поставь лимит 45 минут чистой работы».</li>
+              <li><strong>Предложить изменения должностей.</strong> По запросу начальника отдела агент может предложить добавить, переименовать, переместить или удалить должность либо назначить её сотруднику. Начальник увидит план в карточке задачи и подтвердит его.</li>
+            </ul>
+            <p>Вкладка <strong>«История»</strong> ведёт к карточкам с ответами.</p>
+          </div>
+
+          <nav class="docs-end" aria-label="После прочтения">
+            <a class="button invite" href="/office" data-office-room>Войти в офис</a>
+            <a class="site-link" href="#docs-top">В начало гида</a>
+          </nav>
+        </section>
+
+        <section id="workflow" aria-labelledby="workflow-title" hidden>
+          <h2 id="workflow-title">AI Workflow</h2>
+          <div class="docs-topic" id="my-work">
+            <h3>Мой вклад</h3>
+            <ul class="docs-instructions">
+              <li><strong>Я придумал продукт.</strong> Превратил идею пиксельного офиса в рабочий сценарий с приглашениями, задачами, ролями и AI-агентом.</li>
+              <li><strong>Я отвечал за визуальное направление.</strong> Нашёл и подготовил спрайты LimeZu, выбрал подходящих персонажей и проверял фасад, анимацию и посадку по кадрам.</li>
+              <li><strong>Я руководил работой Codex.</strong> Ставил задачи и критерии приёмки, определял, какие MCP и проверки нужны, просил независимое ревью и проверил на опубликованном сайте работу агента и доставку в Telegram.</li>
+            </ul>
+          </div>
+          <div class="docs-topic" id="my-prompts">
+            <h3>Как я давал контекст</h3>
+            <p>Я передавал Codex бриф MOX, текущий код, архивы, референсы и скриншоты конкретных проблем. Поручал ему реализацию и тесты. Субагентам давал узкие задачи по интерфейсу, архитектуре и безопасности. Для ImageGen задавал палитру, позы и расположение мебели.</p>
+            <ul class="docs-instructions">
+              <li>«Сгенерируй комнаты специально под них». Интерьеры подгоняли под размеры и позы игровых персонажей.</li>
+              <li>«Если кто-то есть в подчинении, то может отдавать ему задачи». Так появилась проверка доступа по веткам.</li>
+              <li>«Claude по моей команде мог создавать задачи и должности после моего подтверждения». Сервер показывает план и заново проверяет права при подтверждении.</li>
+            </ul>
+          </div>
+          <div class="docs-topic" id="my-checks">
+            <h3>Что пришлось переделать</h3>
+            <p>Сначала я предложил CLI-исполнителя. Он мог уйти офлайн и оставить поручение в очереди. Я сократил сценарий до прямой интеграции с API Claude или OpenAI.</p>
+            <p>Codex сначала вставил персонажей поверх готовых комнат и потерял детали при экспорте. Я вернул задачу с покадровыми замечаниями и выбрал интерьеры, собранные под позы спрайтов. Стартовый лимит таймера пришлось пересмотреть после моей проверки длинных сроков.</p>
+            <p>Я принимал изменения по поведению интерфейса. Codex прогонял Playwright на телефоне и компьютере, проверял два независимых входа, роли, таймеры, SQLite, серверную очередь и уведомления. Проверки с тестовыми ответами дополнил своим прогоном Claude и Telegram на сайте.</p>
+          </div>
+          <div class="docs-topic" id="my-tools-time">
+            <h3>Инструменты, время и токены</h3>
+            <p>Я использовал Codex Desktop, ImageGen, Codex App MCP для предпросмотра, Cloudflare MCP для выпуска, Playwright, Python и Pillow. В работе пригодились скиллы <code>aseprite-pixel-art</code>, <code>game-ui-frontend</code>, <code>game-playtest</code>, <code>cloudflare</code> и <code>wrangler</code>. Для первого предпросмотра использовал Sites.</p>
+            <p>За 2–5 декабря в завершённых проходах Codex набралось около <strong>11 ч 38 мин</strong>, включая ожидание инструментов. В основном чате зафиксировано 874,3 млн токенов, из них 864,7 млн пришлись на кешированный вход. Моё ручное время отдельно не измерялось. Разбивка, модели и подробный журнал находятся в <code>AI_WORKLOG.md</code>.</p>
+          </div>
+        </section>
+
+        <section id="stack" aria-labelledby="stack-title" hidden>
+          <h2 id="stack-title">Стек</h2>
+          <dl class="docs-roles" id="app-stack">
+            <div><dt>Интерфейс и игра</dt><dd>HTML, CSS, JavaScript ES modules, Canvas 2D и Web Audio. Я выбрал лёгкий фронтенд без фреймворка. Canvas держит сцену на пиксельной сетке, а формы и кнопки остаются обычными элементами страницы. Иконки навигации — Lucide.</dd></div>
+            <div><dt>Сервер и данные</dt><dd>Node.js с <code>node:sqlite</code> для локального запуска. На Cloudflare Workers каждая комната живёт в SQLite Durable Object. Общие модули обрабатывают права и задачи в обеих средах. Фоновые таймеры и задания используют alarm комнаты.</dd></div>
+            <div><dt>Агенты</dt><dd>Anthropic Messages API и OpenAI Responses API. Модели выбираются в комнате. Я проверил сценарии с Claude, а автоматические тесты обеих интеграций используют тестовые ответы. Сервер передаёт модели доступные записи и применяет её предложения только после подтверждения.</dd></div>
+            <div><dt>Уведомления и секреты</dt><dd>Telegram Bot API отправляет сводки и уведомления. API-ключи комнат и токены ботов хранятся зашифрованными с AES-GCM. Ключи шифрования заданы через Cloudflare Worker Secrets.</dd></div>
+          </dl>
+          <div class="docs-topic" id="build-stack">
+            <h3>Разработка и выпуск</h3>
+            <p>Codex Desktop и GPT‑6.2 Sol использовались на этапе прототипа. ImageGen подготовил исходники нескольких сцен. Python с Pillow помог привести графику к нативной сетке. Спрайты и мебель адаптированы из набора <a href="https://limezu.itch.io/moderninteriors">Modern Interiors от LimeZu</a>.</p>
+            <p>Playwright проверяет сценарии в Chromium, Firefox и WebKit. Серверная логика проверяется через <code>node:test</code>, Worker — в Miniflare. Wrangler собирает Worker, а Cloudflare MCP позволяет выложить сборку и сверить активную версию. Для разработки и проверки я использовал PowerShell и браузерные инструменты.</p>
+          </div>
+        </section>
+        </div>
+      </article>
+
+      <nav class="docs-contents menu-paper" aria-label="Быстрые ссылки">
+        <h2>Быстрые ссылки</h2>
+        <ul data-docs-links="general">
+          <li><a href="#room-guide">Комната и приглашение</a></li>
+          <li><a href="#roles-guide">Роли и права</a></li>
+        </ul>
+        <ul data-docs-links="visual">
+          <li><a href="#map-guide">Карта офиса</a></li>
+          <li><a href="#marks-guide">Рабочие отметки</a></li>
+        </ul>
+        <ul data-docs-links="sections">
+          <li><a href="#floor-guide">План этажа</a></li>
+          <li><a href="#board-guide">Доска задач</a></li>
+          <li><a href="#team-guide">Сводка команды</a></li>
+          <li><a href="#agents-guide">API-агенты</a></li>
+        </ul>
+        <ul data-docs-links="workflow" hidden>
+          <li><a href="#my-work">Мой вклад</a></li>
+          <li><a href="#my-prompts">Контекст и промпты</a></li>
+          <li><a href="#my-checks">Ошибки и проверка</a></li>
+          <li><a href="#my-tools-time">Инструменты и время</a></li>
+        </ul>
+        <ul data-docs-links="stack" hidden>
+          <li><a href="#app-stack">Архитектура и сервисы</a></li>
+          <li><a href="#build-stack">Разработка и выпуск</a></li>
+        </ul>
+      </nav>
+    </main>
+  </div>
+</body>
+</html>
